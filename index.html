@@ -62,7 +62,7 @@ nav a{display:flex;align-items:center;min-height:64px;padding:0 11px;font-size:m
 /* hero */
 .hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;--x:50%;--y:30%;--r:118px}
 .film{position:absolute;inset:0;z-index:-4;background:var(--poster) center/cover;overflow:hidden}
-.film iframe{position:absolute;top:50%;left:50%;width:max(100vw,178svh);height:max(56.25vw,100svh);transform:translate(-50%,-50%) scale(1.22);border:0;pointer-events:none;opacity:0;transition:opacity .9s}
+.film iframe{position:absolute;top:50%;left:50%;width:max(100vw,56.25svh);height:max(177.78vw,100svh);transform:translate(-50%,-50%) scale(1.22);border:0;pointer-events:none;opacity:0;transition:opacity .9s}
 .film.on iframe{opacity:1}
 .fog{position:absolute;inset:0;z-index:-3;background:rgba(var(--rgb),.74);-webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),rgba(0,0,0,.08) 97%,#000);mask:radial-gradient(circle var(--r) at var(--x) var(--y),rgba(0,0,0,.08) 97%,#000)}
 .scope{position:absolute;z-index:-2;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border:4px solid #0b0a0b;border-radius:50%;box-shadow:0 0 0 2px var(--hot),inset 0 0 34px rgba(0,0,0,.7);background:linear-gradient(#0b0a0b,#0b0a0b) center/1.5px 100% no-repeat,linear-gradient(#0b0a0b,#0b0a0b) center/100% 1.5px no-repeat;pointer-events:none}
@@ -318,7 +318,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 const SUBSCRIBERS = 10;
 const UPDATED = '2026-12-30';
 /* ========================================== */
-const CH='https://www.youtube.com/@DARK_GHOST-l-c3', MAIL='omaralzaben17170@gmail.com', BG='RmQ2fWpiHjk';
+const CH='https://www.youtube.com/@DARK_GHOST-l-c3', MAIL='omaralzaben17170@gmail.com', BG='wcAdkzqzfdM';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], R=document.documentElement;
 let S={lang:'ar',theme:'dark',size:100,hc:0,cb:0,still:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0,easy:0,rec:null,g:'mine',mute:0};
 const DEF={size:100,hc:0,cb:0,still:0,easy:0};
@@ -372,9 +372,9 @@ function render(){
 function title(){const a=$('nav a[aria-current] span');document.title=(a&&page!='home'?a.textContent+' | ':'')+'DARK GHOST AI'}
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
 
-/* يوتيوب يشتغل داخل الصفحة على الاستضافة العادية فقط، وغيرها يفتح برابط */
+/* الفيديوهات تفتح في يوتيوب، والخلفية تشتغل على الاستضافة العادية فقط */
 const EMB=location.protocol.startsWith('http')&&self===top;
-if(!EMB)$$('.shot').forEach(b=>{const a=document.createElement('a');a.className=b.className;a.innerHTML=b.innerHTML;a.target='_blank';a.rel='noopener';a.href=('tall'in b.dataset?'https://www.youtube.com/shorts/':'https://www.youtube.com/watch?v=')+b.dataset.v;b.replaceWith(a)});
+$$('.shot').forEach(b=>{const a=document.createElement('a');a.className=b.className;a.innerHTML=b.innerHTML;a.target='_blank';a.rel='noopener';a.href=('tall'in b.dataset?'https://www.youtube.com/shorts/':'https://www.youtube.com/watch?v=')+b.dataset.v;b.replaceWith(a)});
 
 /* pages */
 let page='home';
@@ -397,7 +397,7 @@ function film(){
  const fr=f.querySelector('iframe');
  if(want&&!fr){
   const i=document.createElement('iframe');i.title=t('فيديو الخلفية','Background video');i.tabIndex=-1;i.setAttribute('aria-hidden','true');i.allow='autoplay; encrypted-media';i.referrerPolicy='strict-origin-when-cross-origin';
-  i.src=`https://www.youtube.com/embed/${BG}?autoplay=1&mute=1&controls=0&loop=1&playlist=${BG}&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&start=8&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  i.src=`https://www.youtube.com/embed/${BG}?autoplay=1&mute=1&controls=0&loop=1&playlist=${BG}&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
   i.onload=()=>{let k=0;const iv=setInterval(()=>{if(!i.contentWindow||k++>20||f.classList.contains('on'))return clearInterval(iv);i.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}','https://www.youtube.com')},400)};
   f.append(i);
  }else if(!want&&fr){fr.remove();f.classList.remove('on')}
@@ -422,7 +422,7 @@ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hol
  requestAnimationFrame(drift)})(0);
 
 /* player */
-if(EMB)$$('.shot').forEach(b=>b.onclick=()=>{
+$$('button.shot').forEach(b=>b.onclick=()=>{
  const id=b.dataset.v,tall='tall'in b.dataset,u=tall?'https://www.youtube.com/shorts/'+id:'https://www.youtube.com/watch?v='+id;
  hush();$('#pt').textContent=b.querySelector('b').textContent;$('#pl').href=u;$('#player').classList.toggle('tall',tall);
  $('#pf').innerHTML=`<iframe title="${t('مشغّل الفيديو','Video player')}" src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
