@@ -174,7 +174,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 #live i{width:9px;height:9px;flex:none;border-radius:50%;background:#2fbf5b;animation:lv 2s infinite}@keyframes lv{50%{opacity:.35}}
 .vs{display:grid;gap:14px;align-items:center;padding:24px;background:linear-gradient(100deg,#2a0d10,#0c0b10 50%,#0d2a38);color:#fff;border:1px solid var(--ln);margin-top:28px}.vs p{color:#e4e0e2}.vs h2{color:#fff}.vs h2 span{color:#ff6a72}.vs .btn{justify-self:start}
 @media(min-width:760px){.vs{grid-template-columns:1fr auto;padding:28px 34px}.vs .btn{justify-self:end}}
-#duel{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#08070b;color:#fff;overflow:hidden;font-size:min(1rem,20px)}
+html:has(#duel[open]){overflow:hidden}#duel{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#08070b;color:#fff;overflow:hidden;font-size:min(1rem,20px)}
 #duel[open]{display:block}#duel .scr{height:100%;overflow:auto;display:grid;align-content:safe center;justify-items:center;gap:16px;padding:70px 20px 30px;text-align:center}
 #duel h2{color:#fff}#duel .x{position:absolute;top:10px;inset-inline-end:10px;z-index:5;background:#1b1922;border-color:#4a4656;color:#fff}
 #duel p{color:#d9d4dd}#duel .scr>.btn{width:min(340px,100%)}#duel .btn.alt{background:#2a2735;color:#fff}#duel .btn.alt:hover{background:#3a3648}
@@ -188,7 +188,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 #dbox{position:relative;display:grid;place-items:center;touch-action:none;overflow:hidden}#dcv{display:block}
 #dmsg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;pointer-events:none;text-shadow:0 2px 12px #000}#dmsg b{font:800 2.2rem/1.3 var(--disp)}#dmsg span{font:800 4rem/1.1 var(--disp);color:#ffd24a;direction:ltr}
 #dst{position:absolute;top:8px;inset-inline:0;margin:auto;text-align:center;font-weight:700;pointer-events:none;text-shadow:0 1px 6px #000;color:#fff!important;max-width:none}
-#demo{display:flex;gap:5px}#demo button{width:38px;height:42px;border-radius:50%;border:1px solid #4a4656;background:rgba(20,18,26,.75);font-size:20px;padding:0;line-height:1}@media(max-width:420px){.dhud .a{gap:3px 8px}.dh2 i{width:15px}}@media(max-width:350px){#demo{gap:3px}#demo button{width:27px;font-size:17px}.dhud{padding-inline:8px}.dh2{gap:3px}.dh2 i{width:11px}}
+#demo{display:flex;gap:5px}#demo button{width:38px;height:42px;border-radius:50%;border:1px solid #4a4656;background:rgba(20,18,26,.75);font-size:20px;padding:0;line-height:1}@media(max-width:420px){.dhud .a{gap:3px 8px}.dh2 i{width:15px}}@media(max-width:350px){#demo{gap:3px}#demo button{width:28px;height:36px;font-size:17px;border-radius:9px}.dhud{padding-inline:8px}.dh2{gap:3px}.dh2 i{width:11px}}
 #dover{position:absolute;inset:0;background:rgba(8,7,11,.88);display:grid;place-content:center;justify-items:center;gap:16px;padding:20px;text-align:center}
 </style>
 </head>
@@ -1330,8 +1330,8 @@ $('#form').onsubmit=e=>{e.preventDefault();const m=$('#fm').value.trim(),bad=!m;
  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('DARK GHOST: '+$('#ft').selectedOptions[0].text)}&body=${encodeURIComponent(m+'\n\n'+$('#fn').value.trim())}`};
 
 /* ===== الاتصال المباشر: عدد الموجودين الآن + لعبة الشخصين =====
-   يستخدم خادمين عامين مجانيين (MQTT). ما نرسل أي اسم أو رقم أو كلام: فقط رمز عشوائي وحركات اللعبة. */
-const NETS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'],ROOT='dg-l-c3/v1/';
+   يستخدم ٣ خوادم عامة مجانية، ويكفي يشتغل واحد منها (MQTT). ما نرسل أي اسم أو رقم أو كلام: فقط رمز عشوائي وحركات اللعبة. */
+const NETS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'],ROOT='dg-l-c3/v1/';
 const rid=k=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(k));return[...b].map(x=>a[x%a.length]).join('')};
 let ME;try{ME=localStorage.getItem('dgid')}catch(e){}if(!/^[A-Z0-9]{12}$/.test(ME||'')){ME=rid(12);try{localStorage.setItem('dgid',ME)}catch(e){}}
 const NET=(()=>{const te=new TextEncoder(),td=new TextDecoder(),subs=new Map(),L=[];let on=()=>{};
